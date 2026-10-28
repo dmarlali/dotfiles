@@ -35,6 +35,7 @@ nmap <leader>uz <Action>(ToggleDistractionFreeMode)
 map s <Plug>(easymotion-s2)
 nmap <S-h> <Action>(PreviousTab)
 nmap <S-l> <Action>(NextTab)
+nmap <leader>, <Action>(Switcher)
 nmap <leader>- <Action>(SplitHorizontally)
 nmap <leader>e :NERDTreeToggle<CR>
 nmap <Esc> :nohlsearch<CR>
@@ -51,4 +52,5 @@ let g:WhichKeyDesc_split    = "<Space><Bar> SplitVertically"
 let g:WhichKeyDesc_zen      = "<Space>uz ToggleDistractionFreeMode"
 let g:WhichKeyDesc_splith   = "<Space>- SplitHorizontally"
 let g:WhichKeyDesc_explorer = "<Space>e NERDTreeToggle"
+let g:WhichKeyDesc_buffers  = "<Space>, Switch Buffer"
 
