@@ -1,0 +1,54 @@
+" ---- Leader -------------------------------------------------
+let mapleader=" "
+
+Plug 'machakann/vim-highlightedyank'
+Plug 'tpope/vim-commentary'
+Plug 'easymotion/vim-easymotion'
+Plug 'preservim/nerdtree'
+
+set which-key
+set notimeout
+set easymotion
+set showmode
+set visualbell
+
+
+set scrolloff=5
+set clipboard+=unnamed,ideaput
+
+set incsearch
+set ignorecase
+set smartcase
+set hlsearch
+set relativenumber
+set ideajoin
+
+nmap <leader>cr <Action>(RenameElement)
+nmap <leader>ca <Action>(ShowIntentionActions)
+vmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>cf <Action>(ReformatCode)
+vmap <leader>cf <Action>(ReformatCode)
+nmap <leader><Bar> <Action>(SplitVertically)
+nmap ]e <Action>(GotoNextError)
+nmap [e <Action>(GotoPreviousError)
+nmap <leader>uz <Action>(ToggleDistractionFreeMode)
+map s <Plug>(easymotion-s2)
+nmap <S-h> <Action>(PreviousTab)
+nmap <S-l> <Action>(NextTab)
+nmap <leader>- <Action>(SplitHorizontally)
+nmap <leader>e :NERDTreeToggle<CR>
+nmap <Esc> :nohlsearch<CR>
+nmap <C-h> <C-w>h
+nmap <C-j> <C-w>j
+nmap <C-k> <C-w>k
+nmap <C-l> <C-w>l
+
+let g:WhichKeyDesc_code     = "<Space>c +code"
+let g:WhichKeyDesc_cr       = "<Space>cr RenameElement"
+let g:WhichKeyDesc_ca       = "<Space>ca Code Action"
+let g:WhichKeyDesc_cf       = "<Space>cf Format"
+let g:WhichKeyDesc_split    = "<Space><Bar> SplitVertically"
+let g:WhichKeyDesc_zen      = "<Space>uz ToggleDistractionFreeMode"
+let g:WhichKeyDesc_splith   = "<Space>- SplitHorizontally"
+let g:WhichKeyDesc_explorer = "<Space>e NERDTreeToggle"
+
