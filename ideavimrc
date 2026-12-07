@@ -13,7 +13,7 @@ set showmode
 set visualbell
 
 
-set scrolloff=5
+set scrolloff=8
 set clipboard+=unnamed,ideaput
 
 set incsearch
@@ -23,34 +23,59 @@ set hlsearch
 set relativenumber
 set ideajoin
 
-nmap <leader>cr <Action>(RenameElement)
-nmap <leader>ca <Action>(ShowIntentionActions)
-vmap <leader>ca <Action>(ShowIntentionActions)
-nmap <leader>cf <Action>(ReformatCode)
-vmap <leader>cf <Action>(ReformatCode)
-nmap <leader><Bar> <Action>(SplitVertically)
+" ---- LSP & Formatting ---------------------------------------
+nmap grn <Action>(RenameElement)
+nmap gra <Action>(ShowIntentionActions)
+vmap gra <Action>(ShowIntentionActions)
+nmap grr <Action>(ShowUsages)
+nmap gri <Action>(GotoImplementation)
+nmap grd <Action>(GotoDeclaration)
+nmap grt <Action>(GotoTypeDeclaration)
+nmap gO  <Action>(FileStructurePopup)
+nmap gW  <Action>(GotoSymbol)
+nmap <leader>f <Action>(ReformatCode)
+vmap <leader>f <Action>(ReformatCode)
+
+" ---- Diagnostics --------------------------------------------
+nmap ]d <Action>(GotoNextError)
+nmap [d <Action>(GotoPreviousError)
 nmap ]e <Action>(GotoNextError)
 nmap [e <Action>(GotoPreviousError)
-nmap <leader>uz <Action>(ToggleDistractionFreeMode)
+
+" ---- Search & Navigation ------------------------------------
+nmap <leader>sf <Action>(GotoFile)
+nmap <leader>sg <Action>(FindInPath)
+nmap <leader>s. <Action>(RecentFiles)
+nmap <leader>sc <Action>(GotoAction)
+nmap <leader>/  <Action>(Find)
+nmap <leader><leader> <Action>(Switcher)
+nmap \ :NERDTreeToggle<CR>
+
+" ---- Splits, Tabs & Motion ----------------------------------
 map s <Plug>(easymotion-s2)
 nmap <S-h> <Action>(PreviousTab)
 nmap <S-l> <Action>(NextTab)
-nmap <leader>, <Action>(Switcher)
-nmap <leader>- <Action>(SplitHorizontally)
-nmap <leader>e :NERDTreeToggle<CR>
 nmap <Esc> :nohlsearch<CR>
 nmap <C-h> <C-w>h
 nmap <C-j> <C-w>j
 nmap <C-k> <C-w>k
 nmap <C-l> <C-w>l
 
-let g:WhichKeyDesc_code     = "<Space>c +code"
-let g:WhichKeyDesc_cr       = "<Space>cr RenameElement"
-let g:WhichKeyDesc_ca       = "<Space>ca Code Action"
-let g:WhichKeyDesc_cf       = "<Space>cf Format"
-let g:WhichKeyDesc_split    = "<Space><Bar> SplitVertically"
+" ---- Which-Key Descriptions ---------------------------------
+let g:WhichKeyDesc_lsp      = "gr +LSP Actions"
+let g:WhichKeyDesc_grn      = "grn Rename"
+let g:WhichKeyDesc_gra      = "gra Code Action"
+let g:WhichKeyDesc_grr      = "grr Goto References"
+let g:WhichKeyDesc_gri      = "gri Goto Implementation"
+let g:WhichKeyDesc_grd      = "grd Goto Definition"
+let g:WhichKeyDesc_grt      = "grt Goto Type Definition"
+let g:WhichKeyDesc_fmt      = "<Space>f Format Buffer"
+let g:WhichKeyDesc_search   = "<Space>s +Search"
+let g:WhichKeyDesc_sf       = "<Space>sf Search Files"
+let g:WhichKeyDesc_sg       = "<Space>sg Search by Grep"
+let g:WhichKeyDesc_sdot     = "<Space>s. Recent Files"
+let g:WhichKeyDesc_sc       = "<Space>sc Search Commands"
+let g:WhichKeyDesc_sbuf     = "<Space>/ Search in Buffer"
+let g:WhichKeyDesc_buffers  = "<Space><Space> Switch Buffer"
 let g:WhichKeyDesc_zen      = "<Space>uz ToggleDistractionFreeMode"
-let g:WhichKeyDesc_splith   = "<Space>- SplitHorizontally"
-let g:WhichKeyDesc_explorer = "<Space>e NERDTreeToggle"
-let g:WhichKeyDesc_buffers  = "<Space>, Switch Buffer"
 
