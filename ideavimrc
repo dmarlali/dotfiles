@@ -1,17 +1,18 @@
 " ---- Leader -------------------------------------------------
 let mapleader=" "
 
+" ---- Plugins ------------------------------------------------
 Plug 'machakann/vim-highlightedyank'
 Plug 'tpope/vim-commentary'
 Plug 'easymotion/vim-easymotion'
 Plug 'preservim/nerdtree'
 
+" ---- Options ------------------------------------------------
 set which-key
 set notimeout
 set easymotion
 set showmode
 set visualbell
-
 
 set scrolloff=8
 set clipboard+=unnamed,ideaput
@@ -23,59 +24,134 @@ set hlsearch
 set relativenumber
 set ideajoin
 
-" ---- LSP & Formatting ---------------------------------------
-nmap grn <Action>(RenameElement)
-nmap gra <Action>(ShowIntentionActions)
-vmap gra <Action>(ShowIntentionActions)
-nmap grr <Action>(ShowUsages)
-nmap gri <Action>(GotoImplementation)
-nmap grd <Action>(GotoDeclaration)
-nmap grt <Action>(GotoTypeDeclaration)
-nmap gO  <Action>(FileStructurePopup)
-nmap gW  <Action>(GotoSymbol)
-nmap <leader>f <Action>(ReformatCode)
-vmap <leader>f <Action>(ReformatCode)
+" ---- IDE Key Handlers ---------------------------------------
+" Let Vim handle Ctrl+h/j/k/l in normal/visual mode for window navigation
+sethandler <C-h> n-v:vim i:ide
+sethandler <C-j> n-v:vim i:ide
+sethandler <C-k> n-v:vim i:ide
+sethandler <C-l> n-v:vim i:ide
 
-" ---- Diagnostics --------------------------------------------
+" ---- General / Editing (LazyVim) ----------------------------
+" Clear search highlight with <Esc>
+nnoremap <Esc> :nohlsearch<CR>
+
+" Better indenting (stay in visual mode)
+vnoremap < <gv
+vnoremap > >gv
+
+" Move lines up/down
+nmap <A-j> <Action>(MoveLineDown)
+nmap <A-k> <Action>(MoveLineUp)
+vmap <A-j> <Action>(MoveLineDown)
+vmap <A-k> <Action>(MoveLineUp)
+
+" ---- Windows & Splits (LazyVim) -----------------------------
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+let g:WhichKeyDesc_windows = "<leader>w +windows"
+let g:WhichKeyDesc_window_split_h = "<leader>- Split Window Below"
+let g:WhichKeyDesc_window_split_v = "<leader>| Split Window Right"
+let g:WhichKeyDesc_window_delete = "<leader>wd Delete Window"
+let g:WhichKeyDesc_window_maximize = "<leader>wm Maximize Window"
+
+map <leader>- <Action>(SplitHorizontally)
+map <leader>| <Action>(SplitVertically)
+map <leader>wd <Action>(Unsplit)
+map <leader>wm <Action>(MaximizeEditorInSplit)
+
+" ---- Buffers / Tabs (LazyVim) -------------------------------
+nmap H <Action>(PreviousTab)
+nmap L <Action>(NextTab)
+nmap [b <Action>(PreviousTab)
+nmap ]b <Action>(NextTab)
+
+let g:WhichKeyDesc_buffers = "<leader>b +buffer"
+let g:WhichKeyDesc_buffer_delete = "<leader>bd Delete Buffer"
+let g:WhichKeyDesc_buffer_delete_others = "<leader>bo Delete Other Buffers"
+let g:WhichKeyDesc_buffer_pin = "<leader>bp Toggle Pin"
+
+map <leader>bd <Action>(CloseContent)
+map <leader>bo <Action>(CloseAllEditorsButActive)
+map <leader>bp <Action>(PinActiveEditorTab)
+
+" ---- Code / LSP (LazyVim) -----------------------------------
+let g:WhichKeyDesc_code = "<leader>c +code"
+let g:WhichKeyDesc_code_format = "<leader>cf Format"
+let g:WhichKeyDesc_code_rename = "<leader>cr Rename"
+let g:WhichKeyDesc_code_action = "<leader>ca Code Action"
+let g:WhichKeyDesc_code_imports = "<leader>co Organize Imports"
+let g:WhichKeyDesc_code_diagnostics = "<leader>cd Line Diagnostics"
+
+nmap <leader>cf <Action>(ReformatCode)
+vmap <leader>cf <Action>(ReformatCode)
+nmap <leader>cr <Action>(RenameElement)
+nmap <leader>ca <Action>(ShowIntentionActions)
+vmap <leader>ca <Action>(ShowIntentionActions)
+nmap <leader>co <Action>(OptimizeImports)
+nmap <leader>cd <Action>(ShowErrorDescription)
+
+" LSP navigation
+nmap gd <Action>(GotoDeclaration)
+nmap gr <Action>(ShowUsages)
+nmap gI <Action>(GotoImplementation)
+nmap gy <Action>(GotoTypeDeclaration)
+nmap K <Action>(QuickJavaDoc)
+
+" ---- Diagnostics (LazyVim) ----------------------------------
+let g:WhichKeyDesc_diagnostics = "<leader>x +diagnostics"
+let g:WhichKeyDesc_diagnostics_panel = "<leader>xx Problems Panel"
+
 nmap ]d <Action>(GotoNextError)
 nmap [d <Action>(GotoPreviousError)
-nmap ]e <Action>(GotoNextError)
-nmap [e <Action>(GotoPreviousError)
+map <leader>xx <Action>(ActivateProblemsViewToolWindow)
 
-" ---- Search & Navigation ------------------------------------
-nmap <leader>sf <Action>(GotoFile)
-nmap <leader>sg <Action>(FindInPath)
-nmap <leader>s. <Action>(RecentFiles)
-nmap <leader>sc <Action>(GotoAction)
-nmap <leader>/  <Action>(Find)
-nmap <leader><leader> <Action>(Switcher)
-nmap \ :NERDTreeToggle<CR>
+" ---- Find & Search (LazyVim) --------------------------------
+let g:WhichKeyDesc_find = "<leader>f +file/find"
+let g:WhichKeyDesc_find_files_space = "<leader><space> Find Files"
+let g:WhichKeyDesc_find_files = "<leader>ff Find Files"
+let g:WhichKeyDesc_find_recent = "<leader>fr Recent Files"
+let g:WhichKeyDesc_explorer = "<leader>e Explorer (NERDTree)"
 
-" ---- Splits, Tabs & Motion ----------------------------------
-map s <Plug>(easymotion-s2)
-nmap <S-h> <Action>(PreviousTab)
-nmap <S-l> <Action>(NextTab)
-nmap <Esc> :nohlsearch<CR>
-nmap <C-h> <C-w>h
-nmap <C-j> <C-w>j
-nmap <C-k> <C-w>k
-nmap <C-l> <C-w>l
+let g:WhichKeyDesc_search = "<leader>s +search"
+let g:WhichKeyDesc_search_grep_slash = "<leader>/ Grep"
+let g:WhichKeyDesc_search_grep = "<leader>sg Grep"
+let g:WhichKeyDesc_search_symbol = "<leader>ss Goto Symbol"
+let g:WhichKeyDesc_search_workspace_symbol = "<leader>sS Goto Symbol (Workspace)"
+let g:WhichKeyDesc_search_actions = "<leader>sa Actions"
 
-" ---- Which-Key Descriptions ---------------------------------
-let g:WhichKeyDesc_lsp      = "gr +LSP Actions"
-let g:WhichKeyDesc_grn      = "grn Rename"
-let g:WhichKeyDesc_gra      = "gra Code Action"
-let g:WhichKeyDesc_grr      = "grr Goto References"
-let g:WhichKeyDesc_gri      = "gri Goto Implementation"
-let g:WhichKeyDesc_grd      = "grd Goto Definition"
-let g:WhichKeyDesc_grt      = "grt Goto Type Definition"
-let g:WhichKeyDesc_fmt      = "<Space>f Format Buffer"
-let g:WhichKeyDesc_search   = "<Space>s +Search"
-let g:WhichKeyDesc_sf       = "<Space>sf Search Files"
-let g:WhichKeyDesc_sg       = "<Space>sg Search by Grep"
-let g:WhichKeyDesc_sdot     = "<Space>s. Recent Files"
-let g:WhichKeyDesc_sc       = "<Space>sc Search Commands"
-let g:WhichKeyDesc_sbuf     = "<Space>/ Search in Buffer"
-let g:WhichKeyDesc_buffers  = "<Space><Space> Switch Buffer"
-let g:WhichKeyDesc_zen      = "<Space>uz ToggleDistractionFreeMode"
+map <leader><space> <Action>(GotoFile)
+map <leader>ff <Action>(GotoFile)
+map <leader>fr <Action>(RecentFiles)
+map <leader>e :NERDTreeToggle<CR>
+
+map <leader>/ <Action>(FindInPath)
+map <leader>sg <Action>(FindInPath)
+map <leader>ss <Action>(FileStructurePopup)
+map <leader>sS <Action>(GotoSymbol)
+map <leader>sa <Action>(GotoAction)
+
+" ---- Git (LazyVim) ------------------------------------------
+let g:WhichKeyDesc_git = "<leader>g +git"
+let g:WhichKeyDesc_git_hunk = "<leader>gh +hunks"
+let g:WhichKeyDesc_git_blame = "<leader>gb Git Blame"
+let g:WhichKeyDesc_git_reset_hunk = "<leader>ghr Reset Hunk"
+let g:WhichKeyDesc_git_preview_hunk = "<leader>ghp Preview Hunk"
+
+nmap ]h <Action>(VcsShowNextChangeMarker)
+nmap [h <Action>(VcsShowPrevChangeMarker)
+map <leader>gb <Action>(Annotate)
+map <leader>ghr <Action>(Vcs.RollbackChangedLines)
+map <leader>ghp <Action>(VcsShowCurrentChangeMarker)
+
+" ---- UI / Terminal (LazyVim) --------------------------------
+let g:WhichKeyDesc_ui = "<leader>u +ui"
+let g:WhichKeyDesc_ui_zen = "<leader>uz Toggle Zen Mode"
+let g:WhichKeyDesc_terminal = "<leader>ft Terminal"
+
+map <leader>uz <Action>(ToggleDistractionFreeMode)
+map <leader>ft <Action>(ActivateTerminalToolWindow)
+
 
